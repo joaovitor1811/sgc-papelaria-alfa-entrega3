@@ -8,6 +8,13 @@ class ItemVendaSerializer(serializers.ModelSerializer):
         fields = ['produto', 'quantidade', 'preco_unitario']
         read_only_fields = ['preco_unitario'] # O preço será preenchido automaticamente
 
+    def validate_quantidade(self, value):
+        if value <= 0:
+            raise serializers.ValidationError(
+                "A quantidade deve ser maior que zero."
+            )
+         
+
 class VendaSerializer(serializers.ModelSerializer):
     itens = ItemVendaSerializer(many=True)
 
